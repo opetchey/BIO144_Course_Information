@@ -19,13 +19,55 @@ Without a briefing, an AI assistant will give you R code in whatever style it ha
 
 ## The briefing
 
-Copy the text below (use the copy button at the top right of the box), or [download it as a text file](assets/bio144_ai_briefing.txt){download="bio144_ai_briefing.txt"}.
+Copy the text below with the **Copy the briefing** button at the top right of the box, or [download it as a text file](assets/bio144_ai_briefing.txt){download="bio144_ai_briefing.txt"}.
 
 ```{r}
 #| echo: false
 #| output: asis
-briefing <- readLines("assets/bio144_ai_briefing.txt", warn = FALSE)
-cat("```text", briefing, "```", sep = "\n")
+# The briefing text lives in assets/bio144_ai_briefing.txt (the only copy).
+# It is shown in a box with its own Copy button (Quarto's copy button only
+# appears on highlighted code blocks).
+briefing <- readLines("assets/bio144_ai_briefing.txt", warn = FALSE, encoding = "UTF-8")
+esc <- function(x) {
+  x <- gsub("&", "&amp;", x, fixed = TRUE)
+  x <- gsub("<", "&lt;", x, fixed = TRUE)
+  gsub(">", "&gt;", x, fixed = TRUE)
+}
+cat("```{=html}",
+    '<div class="ai-briefing">',
+    '<button type="button" class="ai-briefing-copy">Copy the briefing</button>',
+    paste0('<pre id="ai-briefing-text">', paste(esc(briefing), collapse = "\n"), "</pre>"),
+    "</div>",
+    "```",
+    sep = "\n")
+```
+
+```{=html}
+<style>
+.ai-briefing{position:relative;border:1px solid rgba(86,110,95,.45);border-radius:8px;background:rgba(127,160,127,.08);padding:3.2rem 1rem 1rem;margin:1rem 0 1.5rem}
+.ai-briefing pre{white-space:pre-wrap;margin:0;padding:0;font-size:.85rem;line-height:1.45;background:transparent;border:0;color:inherit}
+.ai-briefing-copy{position:absolute;top:.7rem;right:.7rem;border:0;background:#2F6B45;color:#fff;border-radius:6px;padding:.35rem .9rem;font-size:.9rem;cursor:pointer}
+.ai-briefing-copy:hover{background:#245636}
+</style>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var button = document.querySelector(".ai-briefing-copy");
+  var text = document.getElementById("ai-briefing-text");
+  if (!button || !text) return;
+  button.addEventListener("click", function () {
+    var label = button.textContent;
+    var done = function () { button.textContent = "Copied"; setTimeout(function () { button.textContent = label; }, 2000); };
+    var fallback = function () {
+      var range = document.createRange(); range.selectNodeContents(text);
+      var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+      document.execCommand("copy"); sel.removeAllRanges(); done();
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text.textContent).then(done, fallback);
+    } else { fallback(); }
+  });
+});
+</script>
 ```
 
 ## How to set it up

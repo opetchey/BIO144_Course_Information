@@ -44,6 +44,8 @@ You can use R and RStudio either on your own laptop or through a web browser on 
 
 If you need any help setting up your laptop with R and RStudio, please look at the "Getting R & RStudio" section of the [BIO144 Previous Knowledge self-tests](https://rstudio.mnf.uzh.ch:3939/content/6902b39f-65cc-4952-9a24-17cca0fe3ae2) (see the [Previous knowledge](1.2-previous-knowledge.html) chapter for more). If you still have problems, no worries... ask for help during the first practical.
 
+If you use an AI assistant (for example ChatGPT, Claude, Gemini or Copilot) while learning, first brief it with the [BIO144 AI briefing](4.2-ai-assistants.html), so that its help matches how we work in R in this course. Remember that no AI is available in the final exam.
+
 ## RStudio server
 
 You can use RStudio Server during the course instead of (or as well as) R and RStudio on your own laptop, and **you will have to use it in the final exam**. Access it at <https://rstudio.mnf.uzh.ch/> and log in with your UZH username and password. The Unit 1 practical starts by checking that everyone can log in.

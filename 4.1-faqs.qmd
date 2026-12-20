@@ -67,9 +67,17 @@ The packages needed in each unit are loaded with `library()` in the course book 
 - multcomp (Tukey multiple comparisons)
 - GGally (`ggpairs()`)
 - lme4 and lmerTest (mixed models)
+- emmeans (predicted means with confidence intervals from mixed models, Unit 12)
 - vegan (ordination)
+- janitor (`clean_names()` for tidying variable names)
+- patchwork (combining ggplots)
 
 On the UZH RStudio Server most of these are already installed. On your own computer, install each one once with `install.packages()`.
+
+
+### An AI assistant gave me code that looks different from the course book. What should I do?
+
+AI assistants often use other packages or styles than we do (for example base R graphics, the `%>%` pipe, `setwd()`, or a different function for the same test). First, brief your assistant with the [BIO144 AI briefing](4.2-ai-assistants.html), so that it follows the course conventions. If it still gives you something different, prefer the course book's approach: it is what the walkthroughs, the practicals and the exam use. You can ask the assistant to rewrite its code in the course style and to explain what is different. Remember that no AI is available in the exam, so make sure you can write and explain the code yourself.
 
 
 ### I am having issues installing a package

@@ -10,3 +10,7 @@
 
 # Rendered website: built and published by GitHub Actions, so not tracked in git
 /docs/
+
+# Claude working files and outputs: not tracked
+Claude outputs/
+.claude/

@@ -20,6 +20,8 @@ lo_list("12.1", "learning_objectives")
 
 This week we will be covering [Chapter 12: Review: planning and implementing statistical analyses](https://opetchey.github.io/BIO144_Course_Book/12.1-review.html) of the course book.
 
+Using an AI assistant this week? Set the *ABOUT ME* line of your [BIO144 AI briefing](4.2-ai-assistants.html) to Chapter 12.
+
 ## Video and code walkthrough
 
 Each chapter of the course book has a code walkthrough: an R script with the code of the chapter, with comments explaining each step, and a video in which Owen works through the script. Use them to learn the R code you need this week. Work through them before the practical, ideally running the script line by line while you watch the video. The last section of the script ("Practical toolbox") shows code that the practical uses but the chapter does not.

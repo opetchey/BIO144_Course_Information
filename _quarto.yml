@@ -6,6 +6,7 @@ project:
     - assets/Week1_lecture_slides.pdf
     - assets/Week11_lecture.html
     - assets/Week11_lecture_slides.pdf
+    - assets/bio144_ai_briefing.txt
 
 book:
   title: "BIO144 Course Information (version 2027, draft)"
@@ -32,6 +33,7 @@ book:
     - 2.1-year-specific-information.qmd
     - 3.1-learning-objectives.qmd
     - 4.1-faqs.qmd
+    - 4.2-ai-assistants.qmd
     - 5.1-discussion-forum.qmd
     - Unit1.qmd
     - Unit2.qmd

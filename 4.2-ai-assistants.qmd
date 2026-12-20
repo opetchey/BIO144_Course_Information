@@ -1,0 +1,53 @@
+# Using AI assistants in BIO144 {.unnumbered}
+
+AI assistants such as ChatGPT, Claude, Gemini and Copilot can help you learn, if you use them well. Chapter 1 of the course book explains [how to use them well, and what to avoid](https://opetchey.github.io/BIO144_Course_Book/1.1-intro.html#using-ai-assistants). This page gives you a **briefing** to paste into your assistant, so that it helps you in the way the course works.
+
+::: {.callout-important}
+## No AI in the exam
+
+No form of generative AI will be available in the final exam. You will analyse datasets in RStudio on your own. So use an AI assistant to help you *understand* and to *practise*, not to do the work for you. The briefing below asks the assistant to work with you like that.
+:::
+
+## Why brief your AI assistant?
+
+Without a briefing, an AI assistant will give you R code in whatever style it happens to choose: base R graphics, the `%>%` pipe, `setwd()`, packages we never use, or a different way of testing the same thing. This is not wrong in itself, but it makes it harder to connect the answer to the course book, the walkthrough scripts and the practicals, and it is not how you will work in the exam. The briefing tells the assistant:
+
+* **how to help you:** as a tutor that explains, gives hints and checks your understanding, rather than handing you finished code;
+* **how we do things in R:** RStudio Projects, the tidyverse with the `|>` pipe, `read_csv("datasets/...")`, model names that start with `m_`, `autoplot()` for checking models, `anova()` and `summary()` for results, and the packages we use;
+* **the workflow the course teaches,** from biological question to report;
+* **where to check:** the chapters of the course book.
+
+## The briefing
+
+Copy the text below (use the copy button at the top right of the box), or [download it as a text file](assets/bio144_ai_briefing.txt){download="bio144_ai_briefing.txt"}.
+
+```{r}
+#| echo: false
+#| output: asis
+briefing <- readLines("assets/bio144_ai_briefing.txt", warn = FALSE)
+cat("```text", briefing, "```", sep = "\n")
+```
+
+## How to set it up
+
+You only need to do this once. Most assistants have a place for standing instructions that apply to every chat. It may be called *custom instructions*, *project instructions*, *personalisation* or, in Gemini, a *Gem*.
+
+1. **Best: make a "BIO144" project (or Gem).** In ChatGPT or Claude, create a project called BIO144 and paste the briefing into its instructions. In Gemini, create a Gem called BIO144 and paste the briefing into its instructions. Then start your BIO144 chats inside it.
+2. **Or: your assistant's general custom instructions.** This works too, but then the briefing also applies to chats that have nothing to do with BIO144. Some instruction boxes are shorter than the briefing. If it does not fit, use option 1 or 3.
+3. **Or: paste it as the first message** of a new chat, and continue in that chat.
+
+Each week, update the last line (*ABOUT ME*) with the chapter you are working on.
+
+We strongly recommend that you do **not** turn on Copilot (or any other AI code completion) inside RStudio. It will not work in the exam, and code that appears as you type stops you from practising writing it yourself.
+
+## Good ways to use your briefed assistant
+
+* "Here is my error message and the line that caused it. What does the message mean? Don't fix it for me yet."
+* "I fitted `m_fitness_body_size <- glm(fitness ~ body_size, family = poisson, data = soay)`. Ask me questions to check that I understand the dispersion check."
+* "Explain what `anova()` and `summary()` each tell me for this model, using Chapter 6 of the course book."
+* "Give me a small made-up dataset and a question about it, like in the exam, but don't give me the answer until I've tried."
+* "Here is my interpretation of this output. Is it correct? What have I missed?"
+
+## Always check
+
+Even with the briefing, AI assistants make mistakes. They can invent functions, choose the wrong model, or misread output. Check what they tell you against the course book, run the code yourself, and make sure you could explain every line. If the assistant disagrees with the course book, the course book is what counts for the exam. If you are still unsure, ask in the practical or on the [Discussion Forum](5.1-discussion-forum.html).
